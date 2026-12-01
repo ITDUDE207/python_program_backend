@@ -14,9 +14,13 @@ from werkzeug.security import check_password_hash, generate_password_hash
 
 app = Flask(__name__)
 
-# Configure your GitHub Pages origin in Vercel.
-frontend_origin = os.environ.get("FRONTEND_ORIGIN", "*")
-CORS(app, resources={r"/api/*": {"origins": frontend_origin}})
+CORS(
+    app,
+    resources={r"/*": {"origins": "*"}},
+    methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Content-Type", "Authorization"],
+    supports_credentials=False
+)
 
 GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN")
 GITHUB_REPO = os.environ.get("GITHUB_REPO")
