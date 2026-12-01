@@ -21,7 +21,7 @@ CORS(app, resources={r"/api/*": {"origins": frontend_origin}})
 GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN")
 GITHUB_REPO = os.environ.get("GITHUB_REPO")
 GITHUB_FILE = os.environ.get("GITHUB_FILE", "accounts.json")
-SECRET_KEY = os.environ.get("SECRET_KEY")
+SECRET_KEY ="uairbhnvjkeqbgiuq4h3478467832464hiwrgaubhvnK"
 SESSION_MAX_AGE = 60 * 60 * 12
 
 API_URL = (
